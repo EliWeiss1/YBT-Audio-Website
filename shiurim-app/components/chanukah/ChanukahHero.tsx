@@ -5,6 +5,7 @@ import { useChanukah } from '@/lib/season-context'
 import { describeChanukah } from '@/lib/chanukah'
 import Menorah, { candlesForNight } from './Menorah'
 import Embers from './Embers'
+import { useMenorahLighting } from './useMenorahLighting'
 
 // Film-grain texture for the panel (SVG turbulence, tiled as a data URI).
 const GRAIN =
@@ -15,11 +16,9 @@ const GRAIN =
  *  Renders nothing outside the season. */
 export default function ChanukahHero() {
   const { active, phase, night } = useChanukah()
-  if (!active) return null
-
   const candles = candlesForNight(night)
-  const lit = candles // every candle standing tonight is burning
-  const shamashLit = phase === 'night'
+  const { lit, shamashLit, igniting, busy, light } = useMenorahLighting(candles, phase)
+  if (!active) return null
 
   return (
     <section
@@ -42,8 +41,27 @@ export default function ChanukahHero() {
         style={{ backgroundImage: GRAIN }}
       />
       <div className="relative w-[150px] shrink-0 sm:w-[224px]">
-        {shamashLit && <Embers count={Math.min(11, 4 + night)} />}
-        <Menorah candles={candles} lit={lit} shamashLit={shamashLit} className="relative w-full" />
+        {phase === 'night' && <Embers count={Math.min(11, 4 + night)} />}
+        <Menorah
+          candles={candles}
+          lit={lit}
+          shamashLit={shamashLit}
+          igniting={igniting}
+          className="relative w-full"
+        />
+        {/* Tap the shamash to light the menorah — an HTML button laid over
+            the shamash for reliable focus/keyboard handling. */}
+        <button
+          type="button"
+          onClick={light}
+          disabled={busy}
+          aria-label={phase === 'erev' ? 'Light the shamash' : 'Light the menorah'}
+          title={phase === 'erev' ? 'Light the shamash' : 'Light the menorah'}
+          className="absolute left-1/2 top-[2%] h-[40%] w-[17%] -translate-x-1/2 rounded-full
+                     cursor-pointer disabled:cursor-default
+                     [@media(hover:hover)]:hover:bg-[#ffd77a]/[0.07] active:bg-[#ffd77a]/15
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c46a]/70"
+        />
       </div>
 
       <div className="relative min-w-0 sm:text-center">

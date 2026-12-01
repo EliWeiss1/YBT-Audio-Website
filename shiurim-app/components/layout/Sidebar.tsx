@@ -7,6 +7,7 @@ import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { loadTree, loadSpeakerCounts, type CatalogTreeNode } from '@/lib/client-catalog'
 import { normalizeRabbi } from '@/lib/rabbi-normalization'
 import InstallSidebarItem from '@/components/pwa/InstallSidebarItem'
+import FlameStrip from '@/components/chanukah/FlameStrip'
 
 // ─── Recursive tree node ──────────────────────────────────────────────────────
 
@@ -189,12 +190,15 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
     >
       {/* Logo + mobile close */}
       <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2" onClick={onClose}>
-          <Image src="/YBT_Logo.gif" alt="YBT Logo" width={40} height={40} className="rounded" unoptimized />
-          <div>
-            <div className="font-bold text-stone-900 leading-tight">YBT Shiurim</div>
-          </div>
-        </Link>
+        <div className="min-w-0">
+          <Link href="/" className="flex items-center gap-2" onClick={onClose}>
+            <Image src="/YBT_Logo.gif" alt="YBT Logo" width={40} height={40} className="rounded" unoptimized />
+            <div>
+              <div className="font-bold text-stone-900 leading-tight">YBT Shiurim</div>
+            </div>
+          </Link>
+          <FlameStrip />
+        </div>
         {onClose && (
           <button
             onClick={onClose}

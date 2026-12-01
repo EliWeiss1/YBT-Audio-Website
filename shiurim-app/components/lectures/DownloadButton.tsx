@@ -9,6 +9,7 @@ import {
   isDownloadSupported,
   onDownloadsChanged,
 } from '@/lib/downloads'
+import Spinner from '@/components/ui/Spinner'
 
 const DISABLED_MESSAGE = 'Download is temporarily disabled for this shiur'
 
@@ -158,10 +159,7 @@ export default function DownloadButton({ lecture, size = 'sm', withLabel = false
         </svg>
       ) : state === 'downloading' ? (
         withLabel ? (
-          <svg className={`${icon} animate-spin`} fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-          </svg>
+          <Spinner className={icon} />
         ) : (
           <span className={`font-semibold tabular-nums ${size === 'sm' ? 'text-[8px]' : 'text-[9px]'}`}>
             {Math.round(progress * 100)}

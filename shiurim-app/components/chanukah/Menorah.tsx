@@ -4,7 +4,8 @@ import { useId } from 'react'
 import { FlameGlyph } from './Flame'
 
 /** Brass chanukiah, drawn as one SVG (viewBox 240×176): eight branches on
- *  nested arcs + a raised shamash in the middle.
+ *  nested arcs around a central stem (no shamash). The top of the viewBox is
+ *  cropped to the flames so the drawing sits snugly in its container.
  *
  *  `lit[i]` is per position, left→right as the viewer sees it. Candles only
  *  stand in positions that hold one tonight (`candles[i]`) — a real menorah on
@@ -14,8 +15,6 @@ const CX = 120
 export const BRANCH_X = [24, 48, 72, 96, 144, 168, 192, 216]
 const CUP_Y = 98          // top of a branch cup
 const CANDLE_H = 24
-const SHAMASH_CUP_Y = 64
-const SHAMASH_CANDLE_H = 26
 const FLAME_SCALE = 0.84
 
 function Candle({ uid, x, cupY, height, lit, igniting, delay }: {
@@ -41,7 +40,6 @@ function Candle({ uid, x, cupY, height, lit, igniting, delay }: {
 export default function Menorah({
   candles,
   lit,
-  shamashLit,
   igniting = -2,
   className = '',
 }: {
@@ -49,16 +47,15 @@ export default function Menorah({
   candles: boolean[]
   /** which of those candles are burning */
   lit: boolean[]
-  shamashLit: boolean
-  /** index currently being lit (one-shot ignite animation); -1 = shamash */
+  /** index currently being lit (one-shot ignite animation) */
   igniting?: number
   className?: string
 }) {
   const uid = 'm' + useId().replace(/:/g, '')
-  const litCount = lit.filter(Boolean).length + (shamashLit ? 1 : 0)
+  const litCount = lit.filter(Boolean).length
 
   return (
-    <svg viewBox="0 0 240 176" className={`overflow-visible ${className}`} aria-hidden="true">
+    <svg viewBox="0 36 240 140" className={`overflow-visible ${className}`} aria-hidden="true">
       <defs>
         <linearGradient id={`${uid}-brass`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f0d488" />
@@ -90,7 +87,7 @@ export default function Menorah({
 
       {/* warm aura — grows with the number of flames */}
       <ellipse
-        cx={CX} cy={64} rx={150} ry={78}
+        cx={CX} cy={74} rx={150} ry={70}
         fill={`url(#${uid}-aura)`}
         style={{ opacity: litCount ? Math.min(1, 0.25 + litCount * 0.09) : 0, transition: 'opacity 600ms ease-out' }}
       />
@@ -101,7 +98,7 @@ export default function Menorah({
           <path key={d} d={`M${CX - d} ${CUP_Y + 5} A ${d} ${d * 0.56} 0 0 0 ${CX + d} ${CUP_Y + 5}`} />
         ))}
         {/* stem */}
-        <path d={`M${CX} ${SHAMASH_CUP_Y + 5} V156`} strokeWidth={4.2} />
+        <path d={`M${CX} ${CUP_Y + 5} V156`} strokeWidth={4.2} />
       </g>
 
       {/* knop where the arms meet */}
@@ -115,7 +112,8 @@ export default function Menorah({
       {BRANCH_X.map(x => (
         <rect key={x} x={x - 7.5} y={CUP_Y} width={15} height={6} rx={2.4} fill={`url(#${uid}-brass-h)`} />
       ))}
-      <rect x={CX - 8} y={SHAMASH_CUP_Y} width={16} height={6.5} rx={2.6} fill={`url(#${uid}-brass-h)`} />
+      {/* finial capping the stem */}
+      <circle cx={CX} cy={CUP_Y + 3} r={4.6} fill={`url(#${uid}-brass-h)`} />
 
       {/* candles */}
       {BRANCH_X.map((x, i) =>
@@ -132,15 +130,6 @@ export default function Menorah({
           />
         ) : null,
       )}
-      <Candle
-        uid={uid}
-        x={CX}
-        cupY={SHAMASH_CUP_Y}
-        height={SHAMASH_CANDLE_H}
-        lit={shamashLit}
-        igniting={igniting === -1}
-        delay={0.9}
-      />
     </svg>
   )
 }

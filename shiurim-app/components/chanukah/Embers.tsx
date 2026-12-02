@@ -20,7 +20,7 @@ export default function Embers({ count = EMBERS.length }: { count?: number }) {
   return (
     // Positioned over the menorah (its wrapper is `relative`); sparks start at
     // flame height and are clipped by the panel, not by this box.
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-[42%]" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-[30%]" aria-hidden="true">
       {EMBERS.slice(0, count).map((e, i) => (
         <span
           key={i}

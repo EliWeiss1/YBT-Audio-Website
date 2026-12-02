@@ -4,8 +4,7 @@ import Flame from '@/components/chanukah/Flame'
 import { useChanukah } from '@/lib/season-context'
 import { describeChanukah } from '@/lib/chanukah'
 
-/** Compact eight-flame strip for the sidebar logo block: shamash on the left,
- *  then eight candles. Lit candles fill from the RIGHT (night 1 = rightmost),
+/** Compact eight-flame strip for the sidebar logo block: eight candles. Lit candles fill from the RIGHT (night 1 = rightmost),
  *  matching the halachic order of lighting. Renders nothing off-season. */
 export default function FlameStrip() {
   const { active, phase, night } = useChanukah()
@@ -21,8 +20,6 @@ export default function FlameStrip() {
       className="mt-1 flex items-end gap-2 h-[15px]"
     >
       <div className="flex items-end gap-[3px]">
-        <Flame height={15} lit={lit > 0} delay={0.2} glow={false} />
-        <span className="w-1.5" aria-hidden="true" />
         {Array.from({ length: 8 }, (_, i) => (
           <Flame
             key={i}

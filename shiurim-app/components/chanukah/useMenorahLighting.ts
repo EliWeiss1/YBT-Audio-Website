@@ -8,16 +8,12 @@ const STEP_MS = 280        // between candles
 
 /** Drives the tap-to-light interaction on the hero menorah.
  *
- *  Resting state: tonight's candles burning (shamash too, once it's night).
- *  `light()` puts the candles out, then the shamash lights them one at a time,
- *  newest first: the leftmost candle is tonight's new one and is lit first,
- *  moving right. On erev there are no candles yet, so it just lights or
- *  puts out the shamash. */
+ *  Resting state: tonight's candles burning. `light()` puts them out, then
+ *  relights them one at a time, newest first: the leftmost candle is tonight's
+ *  new one and is lit first, moving right. On erev there are no candles yet,
+ *  so there's nothing to light (`canLight` is false). */
 export function useMenorahLighting(candles: boolean[], phase: ChanukahPhase) {
-  const restingLit = candles
-  const restingShamash = phase === 'night'
-
-  const [override, setOverride] = useState<{ lit: boolean[]; shamash: boolean } | null>(null)
+  const [override, setOverride] = useState<boolean[] | null>(null)
   const [igniting, setIgniting] = useState(-2)
   const [busy, setBusy] = useState(false)
   const timers = useRef<number[]>([])
@@ -36,29 +32,24 @@ export function useMenorahLighting(candles: boolean[], phase: ChanukahPhase) {
     setBusy(false)
   }
 
-  const light = useCallback(() => {
-    if (busy) return
-    clear()
+  const canLight = phase === 'night' && candles.some(Boolean)
 
-    if (phase === 'erev') {
-      const next = !(override?.shamash ?? false)
-      setOverride({ lit: candles.map(() => false), shamash: next })
-      setIgniting(next ? -1 : -2)
-      return
-    }
+  const light = useCallback(() => {
+    if (busy || !canLight) return
+    clear()
 
     const order = candles.map((has, i) => (has ? i : -1)).filter(i => i >= 0) // left → right
     setBusy(true)
     setIgniting(-2)
-    setOverride({ lit: candles.map(() => false), shamash: true })
+    setOverride(candles.map(() => false))
 
     order.forEach((idx, n) => {
       timers.current.push(window.setTimeout(() => {
         setIgniting(idx)
         setOverride(prev => {
-          const lit = [...(prev?.lit ?? candles.map(() => false))]
+          const lit = [...(prev ?? candles.map(() => false))]
           lit[idx] = true
-          return { lit, shamash: true }
+          return lit
         })
       }, OUT_PAUSE_MS + n * STEP_MS))
     })
@@ -68,13 +59,13 @@ export function useMenorahLighting(candles: boolean[], phase: ChanukahPhase) {
       // keep `igniting` on the last candle until the next run so its flame
       // doesn't remount (and re-play the ignite) when the override clears
     }, OUT_PAUSE_MS + order.length * STEP_MS + 450))
-  }, [busy, candles, override, phase])
+  }, [busy, canLight, candles])
 
   return {
-    lit: override?.lit ?? restingLit,
-    shamashLit: override?.shamash ?? restingShamash,
+    lit: override ?? candles,
     igniting,
     busy,
+    canLight,
     light,
   }
 }

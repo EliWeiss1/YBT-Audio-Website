@@ -9552,5 +9552,16 @@
       "bereishit-vayishlach"
     ],
     "seconds": 2.2
+  },
+  "1198453": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1198453.mp3",
+    "placements": [
+      "nach-mishlei"
+    ],
+    "insertedInto": [
+      "nach-mishlei"
+    ],
+    "seconds": 31.2
   }
 }

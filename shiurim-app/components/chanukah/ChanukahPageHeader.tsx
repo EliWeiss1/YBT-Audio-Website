@@ -27,7 +27,6 @@ export default function ChanukahPageHeader() {
         <Menorah
           candles={candles}
           lit={candles}
-          shamashLit={phase === 'night'}
           className="w-[84px] sm:w-[120px] shrink-0"
         />
       )}

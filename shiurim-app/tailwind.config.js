@@ -6,7 +6,12 @@ module.exports = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        // Frank Ruhl Libre via next/font (app/layout.tsx) — seasonal accents only.
+        seasonal: ['var(--font-seasonal)', 'Georgia', 'serif'],
+      },
+    },
   },
   plugins: [],
 }

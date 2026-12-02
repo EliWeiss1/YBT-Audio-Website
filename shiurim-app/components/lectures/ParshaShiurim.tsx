@@ -19,9 +19,18 @@ type Section = { name: string; nodeId: string; lectures: FlatLecture[] }
 export default function ParshaShiurim({
   sections,
   userId,
+  allLabel = 'Both',
+  groupLabel = 'Parsha',
+  emptyText = 'No shiurim on this parsha yet.',
 }: {
   sections: Section[]
   userId?: string | null
+  /** Label of the "show every section" option in the segmented switch. */
+  allLabel?: string
+  /** Accessible name of the segmented switch. */
+  groupLabel?: string
+  /** Shown when no section has any shiur. */
+  emptyText?: string
 }) {
   const [activeNode, setActiveNode] = useState<string>('all')
   const [selectedRabbis, setSelectedRabbis] = useState<string[]>([])
@@ -30,8 +39,11 @@ export default function ParshaShiurim({
 
   const pool = useMemo(() => {
     const picked = activeNode === 'all' ? sections : sections.filter(s => s.nodeId === activeNode)
+    // A shiur cross-listed under several sections appears once in the pool.
+    const seen = new Set<string>()
     return picked
       .flatMap(s => s.lectures)
+      .filter(l => (seen.has(l.id) ? false : (seen.add(l.id), true)))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
   }, [sections, activeNode])
 
@@ -82,7 +94,7 @@ export default function ParshaShiurim({
   if (sections.every(s => s.lectures.length === 0)) {
     return (
       <p className="text-sm text-stone-400 py-4">
-        No shiurim on this parsha yet.{' '}
+        {emptyText}{' '}
         <Link href="/lectures" className="text-emerald-700 hover:text-emerald-800 font-medium">
           Browse all shiurim →
         </Link>
@@ -94,8 +106,8 @@ export default function ParshaShiurim({
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-4">
         {isDouble && (
-          <div role="group" aria-label="Parsha" className="inline-flex rounded-lg border border-stone-200 p-0.5 bg-white">
-            {[{ nodeId: 'all', label: 'Both' }, ...sections.map(s => ({ nodeId: s.nodeId, label: s.name }))].map(opt => {
+          <div role="group" aria-label={groupLabel} className="inline-flex rounded-lg border border-stone-200 p-0.5 bg-white">
+            {[{ nodeId: 'all', label: allLabel },...sections.map(s => ({ nodeId: s.nodeId, label: s.name }))].map(opt => {
               const on = activeNode === opt.nodeId
               return (
                 <button

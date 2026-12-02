@@ -61,3 +61,230 @@ input[type="range"]::-webkit-slider-thumb {
   width: 14px;
   margin-top: -5px;
 }
+
+/* ── Chanukah seasonal theme ───────────────────────────────────────────────
+   Everything below only takes effect while the season is active (components
+   render these classes only then; .candlelight is set on <html> by
+   lib/season-context.tsx). Motion is transform/opacity only. */
+:root {
+  --brass-dark: #8a6a1f;
+  --brass: #b8912f;
+  --brass-light: #e6c46a;
+  --flame-core: #fff4d1;
+  --flame-mid: #ffc95e;
+  --flame-outer: #f08a24;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; }
+  20%      { transform: scale(0.95, 1.06) skewX(-2deg); opacity: 0.93; }
+  45%      { transform: scale(1.03, 0.95) skewX(1.2deg); opacity: 1; }
+  70%      { transform: scale(0.97, 1.04) skewX(-0.6deg); opacity: 0.9; }
+}
+@keyframes flame-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 0.8; transform: scale(1.12); }
+}
+@keyframes flame-ignite {
+  0%   { transform: scale(0.1, 0.1); opacity: 0; }
+  60%  { transform: scale(1.1, 1.25); opacity: 1; }
+  100% { transform: scale(1, 1); opacity: 1; }
+}
+.flame-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-flicker 1.7s ease-in-out infinite;
+}
+.flame-glow {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: flame-glow 2.6s ease-in-out infinite;
+}
+.flame-ignite {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-ignite 0.45s var(--ease-spring) both;
+}
+
+@keyframes ember-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  12%  { opacity: var(--ember-opacity, 0.7); }
+  100% { transform: translate3d(var(--ember-drift, 12px), calc(-1 * var(--ember-rise, 160px)), 0) scale(0.4); opacity: 0; }
+}
+.ember {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--flame-core) 0%, var(--flame-mid) 45%, rgba(240, 138, 36, 0) 75%);
+  animation: ember-rise var(--ember-duration, 7s) ease-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes dreidel-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes dreidel-wobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+.dreidel-spin {
+  transform-origin: 50% 50%;
+  animation: dreidel-spin 0.9s linear infinite;
+}
+
+@keyframes play-halo {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.18); }
+}
+.play-halo {
+  animation: play-halo 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame-body, .flame-glow, .flame-ignite, .dreidel-spin, .play-halo { animation: none !important; }
+  .ember { display: none; }
+}
+
+/* ── Candlelight mode (Chanukah only) ───────────────────────────────────────
+   A warm dark palette applied by remapping the Tailwind colour utilities the
+   app actually uses (generated list — if a new stone/emerald shade starts
+   being used, add it here). Interactive variants are re-declared below the
+   base rules so hover/focus/active still win. Toggled by the candle button in
+   the header; html.candlelight is only ever set while the season is active. */
+html.candlelight { color-scheme: dark; background: #17120c; }
+html.candlelight body { background: #17120c; color: #f3e9d4; }
+html.candlelight body::after {
+  /* the room's light source: a soft amber glow from the top of the screen */
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  background:
+    radial-gradient(55% 38% at 50% -4%, rgba(255,190,90,0.10) 0%, rgba(255,190,90,0) 70%),
+    radial-gradient(120% 80% at 50% 120%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 60%);
+}
+html.candlelight input::placeholder, html.candlelight textarea::placeholder { color: #7d6e57; }
+html.candlelight input[type="range"]::-webkit-slider-runnable-track { background: #3a2f22; }
+html.candlelight input[type="range"]::-webkit-slider-thumb { background: #e6c46a; }
+html.candlelight .bg-black\/40 { background-color: rgba(0,0,0,.6); }
+html.candlelight .from-emerald-50 { --tw-gradient-from: rgba(230,196,106,.08) var(--tw-gradient-from-position); --tw-gradient-to: rgba(0,0,0,0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html.candlelight .to-stone-50 { --tw-gradient-to: #1b150f var(--tw-gradient-to-position); }
+html.candlelight .shadow-lg, html.candlelight .shadow-md, html.candlelight .shadow-sm { --tw-shadow-color: rgba(0,0,0,.5); }
+:root.candlelight { --border: #3a2f22; --text-muted: #8e7e64; --surface: #221a12; --surface-2: #1b150f; }
+html.candlelight .bg-white { background-color: #221a12; }
+html.candlelight .bg-white\/70 { background-color: rgba(34,26,18,.7); }
+html.candlelight .bg-stone-50 { background-color: #1b150f; }
+html.candlelight .bg-stone-100 { background-color: #2a2117; }
+html.candlelight .bg-stone-200 { background-color: #3a2e21; }
+html.candlelight .bg-gray-50 { background-color: #1b150f; }
+html.candlelight .bg-gray-100 { background-color: #2a2117; }
+html.candlelight .bg-gray-200 { background-color: #3a2e21; }
+html.candlelight .bg-emerald-50 { background-color: rgba(230,196,106,.09); }
+html.candlelight .bg-emerald-50\/30 { background-color: rgba(230,196,106,.05); }
+html.candlelight .bg-emerald-50\/40 { background-color: rgba(230,196,106,.06); }
+html.candlelight .bg-emerald-50\/50 { background-color: rgba(230,196,106,.07); }
+html.candlelight .bg-emerald-50\/60 { background-color: rgba(230,196,106,.08); }
+html.candlelight .bg-emerald-100 { background-color: rgba(230,196,106,.15); }
+html.candlelight .bg-emerald-200 { background-color: rgba(230,196,106,.22); }
+html.candlelight .bg-emerald-300 { background-color: rgba(230,196,106,.3); }
+html.candlelight .bg-emerald-400 { background-color: #c9a03e; }
+html.candlelight .bg-emerald-500 { background-color: #c9a03e; }
+html.candlelight .bg-emerald-600 { background-color: #2a7a5c; }
+html.candlelight .bg-emerald-700 { background-color: #23664d; }
+html.candlelight .bg-emerald-800 { background-color: #1c5640; }
+html.candlelight .bg-red-50 { background-color: rgba(240,110,90,.12); }
+html.candlelight .bg-amber-50 { background-color: rgba(230,196,106,.08); }
+html.candlelight .bg-yellow-50 { background-color: rgba(230,196,106,.08); }
+html.candlelight .bg-blue-50 { background-color: rgba(120,160,230,.1); }
+html.candlelight .bg-\[\#EEEDFE\] { background-color: rgba(175,169,236,.14); }
+html.candlelight .text-stone-900 { color: #f3e9d4; }
+html.candlelight .text-stone-800 { color: #eadcc1; }
+html.candlelight .text-stone-700 { color: #ddcdae; }
+html.candlelight .text-stone-600 { color: #c6b495; }
+html.candlelight .text-stone-500 { color: #a8977a; }
+html.candlelight .text-stone-400 { color: #8e7e64; }
+html.candlelight .text-stone-300 { color: #6f614c; }
+html.candlelight .text-stone-200 { color: #55493a; }
+html.candlelight .text-gray-700 { color: #ddcdae; }
+html.candlelight .text-gray-600 { color: #c6b495; }
+html.candlelight .text-gray-500 { color: #a8977a; }
+html.candlelight .text-gray-400 { color: #8e7e64; }
+html.candlelight .text-emerald-900 { color: #f0d488; }
+html.candlelight .text-emerald-800 { color: #ecd08a; }
+html.candlelight .text-emerald-700 { color: #e6c46a; }
+html.candlelight .text-emerald-700\/70 { color: rgba(230,196,106,.7); }
+html.candlelight .text-emerald-600 { color: #d9b65c; }
+html.candlelight .text-emerald-600\/70 { color: rgba(217,182,92,.7); }
+html.candlelight .text-emerald-600\/80 { color: rgba(217,182,92,.8); }
+html.candlelight .text-emerald-500 { color: #c9a03e; }
+html.candlelight .text-emerald-400 { color: #c9a03e; }
+html.candlelight .text-red-400 { color: #f08a7a; }
+html.candlelight .text-red-500 { color: #f08a7a; }
+html.candlelight .text-red-600 { color: #f4a090; }
+html.candlelight .text-red-700 { color: #f4a090; }
+html.candlelight .text-amber-700 { color: #f0d488; }
+html.candlelight .text-amber-800 { color: #f0d488; }
+html.candlelight .text-yellow-700 { color: #f0d488; }
+html.candlelight .text-blue-600 { color: #9cc0f0; }
+html.candlelight .text-blue-700 { color: #9cc0f0; }
+html.candlelight .text-\[\#3C3489\] { color: #cfcaf7; }
+html.candlelight .text-\[\#534AB7\] { color: #b9b2f2; }
+html.candlelight .text-\[\#7F77DD\] { color: #a49dea; }
+html.candlelight .border-stone-100 { border-color: #2c231a; }
+html.candlelight .border-stone-200 { border-color: #3a2f22; }
+html.candlelight .border-stone-300 { border-color: #4d3f2e; }
+html.candlelight .border-emerald-100 { border-color: rgba(230,196,106,.15); }
+html.candlelight .border-emerald-200 { border-color: rgba(230,196,106,.25); }
+html.candlelight .border-emerald-200\/70 { border-color: rgba(230,196,106,.2); }
+html.candlelight .border-emerald-300 { border-color: rgba(230,196,106,.35); }
+html.candlelight .border-emerald-400 { border-color: rgba(230,196,106,.5); }
+html.candlelight .border-emerald-600 { border-color: #c9a03e; }
+html.candlelight .border-emerald-700 { border-color: #c9a03e; }
+html.candlelight .border-red-200 { border-color: rgba(240,110,90,.3); }
+html.candlelight .border-amber-200 { border-color: rgba(230,196,106,.3); }
+html.candlelight .border-\[\#AFA9EC\] { border-color: rgba(175,169,236,.4); }
+html.candlelight .border-\[\#534AB7\] { border-color: #8f86e0; }
+html.candlelight .hover\:bg-stone-50:hover { background-color: #1b150f; }
+html.candlelight .hover\:bg-emerald-800:hover { background-color: #1c5640; }
+html.candlelight .hover\:text-stone-600:hover { color: #c6b495; }
+html.candlelight .hover\:bg-stone-100:hover { background-color: #2a2117; }
+html.candlelight .hover\:text-emerald-700:hover { color: #e6c46a; }
+html.candlelight .hover\:text-stone-700:hover { color: #ddcdae; }
+html.candlelight .focus\:border-emerald-400:focus { border-color: rgba(230,196,106,.5); }
+html.candlelight .hover\:border-stone-300:hover { border-color: #4d3f2e; }
+html.candlelight .hover\:bg-stone-200:hover { background-color: #3a2e21; }
+html.candlelight .hover\:bg-emerald-50:hover { background-color: rgba(230,196,106,.09); }
+html.candlelight .hover\:text-emerald-800:hover { color: #ecd08a; }
+html.candlelight .hover\:border-emerald-200:hover { border-color: rgba(230,196,106,.25); }
+html.candlelight .hover\:bg-emerald-100:hover { background-color: rgba(230,196,106,.15); }
+html.candlelight .hover\:border-emerald-300:hover { border-color: rgba(230,196,106,.35); }
+html.candlelight .group:hover .group-hover\:text-emerald-700 { color: #e6c46a; }
+html.candlelight .hover\:text-red-400:hover { color: #f08a7a; }
+html.candlelight .hover\:bg-red-50:hover { background-color: rgba(240,110,90,.12); }
+html.candlelight .hover\:text-stone-800:hover { color: #eadcc1; }
+html.candlelight .group:hover .group-hover\:text-emerald-800 { color: #ecd08a; }
+html.candlelight .group:hover .group-hover\:text-emerald-600 { color: #d9b65c; }
+html.candlelight .group:hover .group-hover\:bg-emerald-100 { background-color: rgba(230,196,106,.15); }
+html.candlelight .hover\:text-stone-500:hover { color: #a8977a; }
+html.candlelight .hover\:text-emerald-600:hover { color: #d9b65c; }
+html.candlelight .hover\:bg-emerald-200:hover { background-color: rgba(230,196,106,.22); }
+html.candlelight .hover\:text-stone-400:hover { color: #8e7e64; }
+html.candlelight .hover\:bg-white\/70:hover { background-color: rgba(34,26,18,.7); }
+html.candlelight .hover\:bg-gray-50:hover { background-color: #1b150f; }
+html.candlelight .hover\:bg-gray-200:hover { background-color: #3a2e21; }
+html.candlelight .hover\:bg-emerald-50\/30:hover { background-color: rgba(230,196,106,.05); }
+html.candlelight .group:hover .group-hover\:text-emerald-500 { color: #c9a03e; }
+html.candlelight .active\:bg-stone-200:active { background-color: #3a2e21; }
+html.candlelight .active\:bg-emerald-300:active { background-color: rgba(230,196,106,.3); }
+html.candlelight .active\:bg-emerald-100:active { background-color: rgba(230,196,106,.15); }
+html.candlelight .hover\:text-\[\#534AB7\]:hover { color: #b9b2f2; }
+html.candlelight .focus\:border-\[\#534AB7\]:focus { border-color: #8f86e0; }
+
+/* Candlelight toggle cross-fade (View Transitions): opacity only, a touch slower than default. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 450ms; animation-timing-function: ease-out; }
+/* Chanukah player track (BottomPlayer) on the dark palette */
+html.candlelight .bg-\[\#efe6d2\] { background-color: #3a2f22; }

@@ -4,10 +4,13 @@ import { useState } from 'react'
 import { usePlayer, PLAYBACK_SPEEDS } from '@/lib/player-context'
 import { formatDuration } from '@/lib/lecture-utils'
 import Link from 'next/link'
+import { useChanukah } from '@/lib/season-context'
+import Flame from '@/components/chanukah/Flame'
 
 export default function BottomPlayer() {
   const { lecture, isPlaying, currentTime, duration, pause, resume, seek, skip, playbackSpeed, setSpeed, dismiss } = usePlayer()
   const [showSpeeds, setShowSpeeds] = useState(false)
+  const { active: chanukah } = useChanukah()
 
   if (!lecture) return null
 
@@ -38,14 +41,35 @@ export default function BottomPlayer() {
               <span className="text-lg leading-none">⟨</span>
               <span className="text-[9px] leading-none mt-0.5">15</span>
             </button>
-            <button
-              onClick={isPlaying ? pause : resume}
-              className="w-11 h-11 rounded-full bg-emerald-700 text-white flex items-center justify-center
-                         hover:bg-emerald-800 transition-colors shadow-md text-lg"
-              title="Play/Pause (Space)"
-            >
-              {isPlaying ? '⏸' : '▶'}
-            </button>
+            {chanukah ? (
+              <span className="relative flex">
+                {isPlaying && (
+                  <span
+                    aria-hidden="true"
+                    className="play-halo pointer-events-none absolute -inset-2 rounded-full"
+                    style={{ background: 'radial-gradient(circle, rgba(255,201,94,.55) 0%, rgba(255,201,94,.22) 45%, transparent 72%)' }}
+                  />
+                )}
+                <button
+                  onClick={isPlaying ? pause : resume}
+                  className="relative z-10 w-11 h-11 rounded-full bg-emerald-700 text-white flex items-center justify-center
+                             hover:bg-emerald-800 transition-colors text-lg"
+                  style={{ boxShadow: '0 0 0 1px rgba(200,168,75,.35), 0 4px 14px -2px rgba(240,138,36,.35)' }}
+                  title="Play/Pause (Space)"
+                >
+                  {isPlaying ? '⏸' : '▶'}
+                </button>
+              </span>
+            ) : (
+              <button
+                onClick={isPlaying ? pause : resume}
+                className="w-11 h-11 rounded-full bg-emerald-700 text-white flex items-center justify-center
+                           hover:bg-emerald-800 transition-colors shadow-md text-lg"
+                title="Play/Pause (Space)"
+              >
+                {isPlaying ? '⏸' : '▶'}
+              </button>
+            )}
             <button onClick={() => skip(30)} title="Forward 30s (→)"
               className="flex flex-col items-center text-stone-500 hover:text-stone-800 transition-colors p-2 -m-1">
               <span className="text-lg leading-none">⟩</span>
@@ -58,17 +82,26 @@ export default function BottomPlayer() {
             <span className="text-xs text-stone-400 tabular-nums w-10 text-right shrink-0">
               {formatDuration(currentTime)}
             </span>
-            <div className="relative flex-1 h-1 bg-stone-200 rounded-full cursor-pointer"
+            <div className={`relative flex-1 h-1 rounded-full cursor-pointer ${chanukah ? 'bg-[#efe6d2]' : 'bg-stone-200'}`}
               onClick={e => {
                 const rect = e.currentTarget.getBoundingClientRect()
                 seek(Math.floor(((e.clientX - rect.left) / rect.width) * duration))
               }}>
-              <div className="absolute left-0 top-0 h-full bg-emerald-500 rounded-full"
-                style={{ width: `${progress}%` }} />
+              <div className={`absolute left-0 top-0 h-full rounded-full ${chanukah ? '' : 'bg-emerald-500'}`}
+                style={chanukah
+                  ? { width: `${progress}%`, background: 'linear-gradient(90deg, #b8912f, #ffc95e)' }
+                  : { width: `${progress}%` }} />
               {/* -inset-y-2 grows the touch target beyond the 4px visual bar */}
               <input type="range" min={0} max={duration || 100} value={currentTime}
                 onChange={e => seek(Number(e.target.value))}
                 className="absolute -inset-y-2 inset-x-0 w-full opacity-0 cursor-pointer" />
+              {chanukah && (
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-[2px] pointer-events-none">
+                  <div className="w-full" style={{ transform: `translateX(${progress}%)` }}>
+                    <Flame height={12} glow className="block -ml-[4.5px]" />
+                  </div>
+                </div>
+              )}
             </div>
             <span className="text-xs text-stone-400 tabular-nums w-10 shrink-0">
               {formatDuration(duration)}

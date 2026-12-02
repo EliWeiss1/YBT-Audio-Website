@@ -13,8 +13,9 @@ type NodeChunk = {
   lectures: Lecture[] | null
 }
 
-/** Every shiur filed under one parsha, newest first (undated last). */
-export function getParshaLectures(parsha: ParshaRef): FlatLecture[] {
+/** Every shiur filed under one tree node (a parsha, Chanukah, ...), newest
+ *  first (undated last). */
+export function getNodeLectures(parsha: Pick<ParshaRef, 'name' | 'nodeId'>): FlatLecture[] {
   let chunk: NodeChunk
   try {
     chunk = JSON.parse(
@@ -28,3 +29,6 @@ export function getParshaLectures(parsha: ParshaRef): FlatLecture[] {
     .map(l => ({ ...l, breadcrumb, nodeId: parsha.nodeId }))
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }
+
+/** Kept so existing callers (the /parsha page) keep working. */
+export const getParshaLectures = getNodeLectures

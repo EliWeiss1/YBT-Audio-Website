@@ -8,6 +8,7 @@ import { markAppLoaded } from '@/lib/app-session'
 import Sidebar from './Sidebar'
 import ProfileDrawer from './ProfileDrawer'
 import NavSearch from './NavSearch'
+import CandlelightToggle from '@/components/chanukah/CandlelightToggle'
 import type { User } from '@supabase/supabase-js'
 
 export default function LayoutShell({
@@ -115,7 +116,8 @@ export default function LayoutShell({
 
             {/* Right: auth (hidden on mobile when mobile search is active) */}
             {!mobileSearchActive && (
-              <div className="shrink-0 ml-auto md:ml-2">
+              <div className="shrink-0 ml-auto md:ml-2 flex items-center gap-2">
+                <CandlelightToggle />
                 <AuthButton />
               </div>
             )}

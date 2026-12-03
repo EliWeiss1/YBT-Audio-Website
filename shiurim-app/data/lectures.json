@@ -83593,6 +83593,19 @@
               "label": "General",
               "lectures": [
                 {
+                  "id": "YBT-1198904",
+                  "title": "Tehilim 91: Yosheiv b'Seiser Elyon (Part 3: Radak and Rambam Readiness)",
+                  "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1198904.mp3",
+                  "duration": 3704,
+                  "description": "This evening (12/2/26), in our Wednesday night Tehilim shiur, we finally resumed after far too long of a break. I prefaced shiur with an explanation of why THIS session would be a particularly difficult tightrope to walk. We then reviewed the perek according to the Radak's translation, theorized on our own, and then learned through the Radak and the corresponding Rambam with the aim of setting everything up for insight. We're standing in the middle of the tightrope. All that remains is to see whether we can cross safely to the other side in the fourth and final part of this series. https://rabbischneeweiss.substack.com/",
+                  "speaker": "Rabbi Matt Schneeweiss",
+                  "date": "2026-12-02",
+                  "tags": [
+                    "Tehillim"
+                  ],
+                  "inYeshiva": true
+                },
+                {
                   "id": "YBT-1194427",
                   "title": "Rambam on Gehinnom (or Did Rambam Hold by Gehinnom as a Post-Mortem Spiritual Punishment?)",
                   "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1194427.mp3",
@@ -113898,6 +113911,19 @@
           "id": "nach-tehillim",
           "label": "Tehillim",
           "lectures": [
+            {
+              "id": "YBT-1198904",
+              "title": "Tehilim 91: Yosheiv b'Seiser Elyon (Part 3: Radak and Rambam Readiness)",
+              "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1198904.mp3",
+              "duration": 3704,
+              "description": "This evening (12/2/26), in our Wednesday night Tehilim shiur, we finally resumed after far too long of a break. I prefaced shiur with an explanation of why THIS session would be a particularly difficult tightrope to walk. We then reviewed the perek according to the Radak's translation, theorized on our own, and then learned through the Radak and the corresponding Rambam with the aim of setting everything up for insight. We're standing in the middle of the tightrope. All that remains is to see whether we can cross safely to the other side in the fourth and final part of this series. https://rabbischneeweiss.substack.com/",
+              "speaker": "Rabbi Matt Schneeweiss",
+              "date": "2026-12-02",
+              "tags": [
+                "Tehillim"
+              ],
+              "inYeshiva": true
+            },
             {
               "id": "YBT-1195885",
               "title": "Tehilim 91: Yosheiv b'Seiser Elyon (Part 2: Questions)",

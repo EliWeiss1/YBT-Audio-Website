@@ -9576,5 +9576,16 @@
       "nach-tehillim"
     ],
     "seconds": 37.2
+  },
+  "1199278": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1199278.mp3",
+    "placements": [
+      "bereishit-vayeshev"
+    ],
+    "insertedInto": [
+      "bereishit-vayeshev"
+    ],
+    "seconds": 1.6
   }
 }

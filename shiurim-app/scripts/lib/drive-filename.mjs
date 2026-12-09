@@ -68,7 +68,9 @@ function normalizeShortDate(seg) {
 //   Rabbi Weiss - Parshat Behar - ... 2025-2026 - Masoret - 5-10-26.m4a
 // The date is sometimes omitted entirely (title just ends "- Masoret") — callers should
 // fall back to the file's Drive creation time when `date` comes back null.
-const MASORET_SUFFIX_RE = /^(.*)-\s*Masoret\b[\s-]*(\d{1,2}-\d{1,2}-(?:\d{4}|\d{2}))?\s*(?:edit)?\s*$/i
+// A season label ("2026-2027") may trail the marker instead of a date — it's skipped, not
+// treated as a date (the 2026-12-08 "Rachel naming Yosef - Masoret - 2026-2027" file).
+const MASORET_SUFFIX_RE = /^(.*)-\s*Masoret\b[\s-]*(?:\d{4}-\d{4}\b[\s-]*)?(\d{1,2}-\d{1,2}-(?:\d{4}|\d{2}))?\s*(?:edit)?\s*$/i
 
 export function parseMasoretFilename(filename) {
   const base = String(filename).replace(AUDIO_EXT_RE, '').trim()

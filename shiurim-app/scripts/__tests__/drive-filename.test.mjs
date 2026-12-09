@@ -134,6 +134,24 @@ describe('parseMasoretFilename', () => {
     })
   })
 
+  it('ignores a season label ("2026-2027") AFTER the marker; date falls back to null', () => {
+    // Real file that parse_failed on 2026-12-08: the season trailed the marker instead of a date.
+    expect(parseMasoretFilename(
+      'Rabbi Weiss - Parshat Vayetzei Chapter 30 Verse 22-24 Rachel naming Yosef - Masoret - 2026-2027.m4a',
+    )).toEqual({
+      ok: true,
+      date: null,
+      rabbiToken: 'Rabbi Weiss',
+      title: 'Parshat Vayetzei Chapter 30 Verse 22-24 Rachel naming Yosef',
+    })
+  })
+
+  it('still reads a date that follows a trailing season label', () => {
+    expect(parseMasoretFilename(
+      'Rabbi Weiss - Parshat Vayetzei - Rachel - Masoret 2026-2027 12-13-26.m4a',
+    )).toMatchObject({ ok: true, date: '2026-12-13', title: 'Parshat Vayetzei - Rachel' })
+  })
+
   it('parses a date placed BEFORE the marker ("... - 11-8-26 - Masoret")', () => {
     expect(parseMasoretFilename(
       'Rabbi Weiss - Parshat Chaye Sara Chapter 24 Verse 1 - Baba Basra 16b - Avraham blessed with all - 11-8-26 - Masoret.m4a',

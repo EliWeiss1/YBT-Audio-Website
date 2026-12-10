@@ -77,9 +77,17 @@ const MONTH_ABBR = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug
 // Parsed by hand, not via `new Date()`, so a runner-timezone mismatch can't shift the
 // calendar day — only the date parts are needed, not the time. Best-effort: any miss
 // (missing element, unrecognized format) falls back to the email-derived DATE.
+// The Dec 2026 "unified player" layout dropped `.info-container-time`, so fall back to the
+// first "Mon D, YYYY HH:MM AM/PM" in the page text (the header line under the topic, e.g.
+// "Dec 8, 2026 07:59 PM Eastern Time") — requiring the time keeps it off dates in the summary.
 async function extractPageDate(page) {
   try {
-    const text = await page.locator('.info-container-time').first().textContent({ timeout: 5000 })
+    let text = await page.locator('.info-container-time').first()
+      .textContent({ timeout: 3000 }).catch(() => null)
+    if (!text) {
+      const body = await page.evaluate(() => document.body?.innerText ?? '')
+      text = body.match(/\b[A-Za-z]{3}\w*\s+\d{1,2},\s+\d{4}\s+\d{1,2}:\d{2}\s*[AP]M\b/)?.[0] ?? ''
+    }
     const m = (text || '').match(/^([A-Za-z]{3})\w*\s+(\d{1,2}),\s+(\d{4})/)
     if (!m) return null
     const month = MONTH_ABBR[m[1][0].toUpperCase() + m[1].slice(1, 3).toLowerCase()]
@@ -90,11 +98,20 @@ async function extractPageDate(page) {
   }
 }
 
-// Read "Total N Recordings" from the player's multi-clip control (video.js renders it
-// as ".vjs-multiple-clip-control"). Returns a number or null.
+// The player's multi-recording control ("Total N Recordings" + prev/next buttons). Zoom
+// has shipped two layouts: the legacy video.js player (".vjs-multiple-clip-control") and
+// the "unified player" rolled out Dec 2026 (".unified-player-multiple-segment-*"). Match
+// either; the body-text fallback in readRecordingCount covers a future rename.
+const MULTI_CLIP_SEL = [
+  '.vjs-multiple-clip-control',
+  '.unified-player-multiple-segment-total-desc',
+  '.unified-player-multiple-segment-control-wrapper',
+].join(', ')
+
+// Read "Total N Recordings" from the player's multi-clip control. Returns a number or null.
 async function readRecordingCount(page) {
   try {
-    const el = page.locator('.vjs-multiple-clip-control').first()
+    const el = page.locator(MULTI_CLIP_SEL).first()
     if (await el.count()) {
       const m = ((await el.textContent()) || '').match(/Total\s+(\d+)\s+Recording/i)
       if (m) return parseInt(m[1], 10)
@@ -108,13 +125,15 @@ async function readRecordingCount(page) {
   return null
 }
 
-// Advance to the next clip. The control is Zoom's video.js "Go Forward to next clip"
-// button (aliases below). The controls auto-hide unless the pointer is active, so click
-// in-page via .click() to bypass Playwright's visibility/hover actionability checks.
+// Advance to the next clip: the legacy player's "Go Forward to next clip" button or the
+// unified player's "Go Forward to next" (aliases below). The controls auto-hide unless the
+// pointer is active, so click in-page via .click() to bypass Playwright's actionability checks.
 async function clickNext(page) {
   return await page.evaluate(() => {
     const selectors = [
+      'button[aria-label="Go Forward to next"]',
       'button[aria-label="Go Forward to next clip"]',
+      '.unified-player-multiple-segment-btn-wrapper button[aria-label*="next" i]',
       'button[aria-label*="next clip" i]',
       'button[aria-label*="forward" i]',
       '.vjs-multiple-clip-control-button.button-next',
@@ -146,12 +165,13 @@ async function collectSignedUrls(page) {
   await waitUntil(() => found.length >= 1, 30000, page, 500)
   if (found.length === 0) throw new Error('no_signed_url')
 
-  // A multi-recording share renders a ".vjs-multiple-clip-control" ("Total N Recordings").
-  // Wait for it before reading the count — it renders a beat after the first clip loads.
-  // No such control (single recording) → we're done with the one URL already captured.
-  const hasMulti = await page.locator('.vjs-multiple-clip-control').first()
-    .waitFor({ state: 'attached', timeout: 8000 }).then(() => true).catch(() => false)
-  const total = hasMulti ? (await readRecordingCount(page)) ?? 1 : 1
+  // A multi-recording share renders a "Total N Recordings" control. Wait for it before
+  // reading the count — it renders a beat after the first clip loads. Read the count even
+  // if the selector never matched (the body-text fallback catches a renamed layout); no
+  // count at all → single recording, already captured.
+  await page.locator(MULTI_CLIP_SEL).first()
+    .waitFor({ state: 'attached', timeout: 8000 }).catch(() => {})
+  const total = (await readRecordingCount(page)) ?? 1
   console.log(`Share reports ${total} recording(s); first signed URL captured.`)
 
   // Click through to each remaining clip, waiting for its signed URL after each click.
@@ -162,6 +182,11 @@ async function collectSignedUrls(page) {
     if (!(await clickNext(page))) break
     await waitUntil(() => found.length > before, 10000, page, 500)
     if (found.length === before) break // clicked but no new clip loaded — stop
+  }
+  // Never silently publish a partial shiur: if Zoom says there are more recordings than we
+  // captured (e.g. its player layout changed again), fail so the admin gets the FAILED email.
+  if (found.length < total) {
+    throw new Error(`clip_capture_incomplete: share reports ${total} recordings but only ${found.length} were captured`)
   }
   return found
 }

@@ -241,6 +241,31 @@ From: no-reply@zoom.us
 Join URL: https://zoom.us/rec/share/ABCDEF123456
 `
 
+// Real-world layout (Rabbi Feder, Dec 2026): the keyword sits right under the rabbi line
+// and the description — two paragraphs — comes BELOW it. `merge` takes no lines of its
+// own, so the lines after it are the description.
+const FIXTURE_MERGE_DESC_BELOW = `From: efeder@ybt.org
+To: shiurim@ybtshiurim.org
+Date: Wed, 09 Dec 2026 02:21:29 +0000
+Subject: Fwd: Meeting assets for Rabbi Feder's Shiur are ready!
+Content-Type: text/plain; charset=utf-8
+
+The Name and Haftorah of Chanukah
+Rabbi Feder
+merge
+Three reasons are given for the name Chanukah.
+
+What is the connection to the haftorah from Zechariah?
+
+
+Begin forwarded message:
+
+From: Zoom <no-reply@zoom.us>
+Date: December 8, 2026 at 9:17:43 PM EST
+
+Shareable link: https://us06web.zoom.us/rec/share/ABCDEF123456
+`
+
 // Two distinct shiurim in one recording session — `separate` keyword, then the
 // remaining titles one per line (line 1 is reused as the first shiur's title).
 const FIXTURE_SEPARATE = `From: rabbi@example.com
@@ -365,6 +390,19 @@ describe('parseIngestEmail', () => {
       expect(result.data.rabbi).toBe('Rabbi Weiss')
       expect(result.data.description).toBe('Covers the halacha of aish mamono')
       expect(result.data.multi).toEqual({ mode: 'merge', titles: ['Bava Kamma 34a — Damages for Fire'] })
+    }
+  })
+
+  it('takes lines typed BELOW a `merge` keyword as the description', async () => {
+    const result = await parseIngestEmail(Buffer.from(FIXTURE_MERGE_DESC_BELOW))
+    expect(result.ok).toBe(true)
+    if (result.ok) {
+      expect(result.data.title).toBe('The Name and Haftorah of Chanukah')
+      expect(result.data.rabbi).toBe('Rabbi Feder')
+      expect(result.data.description).toBe(
+        'Three reasons are given for the name Chanukah. What is the connection to the haftorah from Zechariah?',
+      )
+      expect(result.data.multi).toEqual({ mode: 'merge', titles: ['The Name and Haftorah of Chanukah'] })
     }
   })
 

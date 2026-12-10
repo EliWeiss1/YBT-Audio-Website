@@ -108,7 +108,7 @@ export async function parseIngestEmail(rawEmail: Buffer): Promise<ParseResult> {
 
   // A recording-plan keyword line splits the preamble: everything ABOVE it is the
   // usual positional title/rabbi/description; everything BELOW a `separate` keyword
-  // is the remaining per-shiur titles. `merge` and `only N` need nothing below them.
+  // is the remaining per-shiur titles; anything BELOW `merge`/`only N` is description.
   const modeIdx = lines.findIndex(l => MODE_RE.test(l) || PICK_RE.test(l))
   const pickMatch = modeIdx >= 0 ? lines[modeIdx].match(PICK_RE) : null
   const mode = modeIdx < 0 ? null
@@ -136,9 +136,15 @@ export async function parseIngestEmail(rawEmail: Buffer): Promise<ParseResult> {
     || line2.split(/\s+/).filter(Boolean).length > 4
 
   const rabbi = line2 && !line2IsDescription ? stripLabel(line2, 'rabbi') : knownRabbi
-  const description = line2IsDescription
+  const headDescription = line2IsDescription
     ? stripLabel(line2, 'description')
     : headLines[2] ? stripLabel(headLines[2], 'description') : ''
+  // `merge` and `only N` take no lines of their own, so anything typed BELOW them is
+  // description (rebbeim naturally put the keyword right under their name and then write
+  // a paragraph or two). Join it onto any description line above the keyword.
+  const tailLines = (mode === 'merge' || mode === 'pick') ? lines.slice(modeIdx + 1) : []
+  const description = [headDescription, ...tailLines.map(l => stripLabel(l, 'description'))]
+    .filter(Boolean).join(' ')
 
   if (!title) return { ok: false, reason: 'no_title', senderEmail, subject }
   if (!recordingUrl) return { ok: false, reason: 'no_recording_url', senderEmail, subject }

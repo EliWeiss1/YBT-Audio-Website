@@ -9598,5 +9598,31 @@
       "nach-mishlei"
     ],
     "seconds": 23.6
+  },
+  "1199930": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1199930.mp3",
+    "placements": [
+      "nach-tehillim"
+    ],
+    "insertedInto": [
+      "nach-tehillim"
+    ],
+    "seconds": 35.5
+  },
+  "1200019": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1200019.mp3",
+    "placements": [
+      "nach-mishlei"
+    ],
+    "insertedInto": [
+      "nach-mishlei"
+    ],
+    "seconds": 23.4
+  },
+  "1200115": {
+    "status": "flagged",
+    "flag": "incidental-holiday-only (no primary subject tag)"
   }
 }

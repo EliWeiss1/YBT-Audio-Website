@@ -101344,6 +101344,19 @@
           "label": "Mishlei",
           "lectures": [
             {
+              "id": "YBT-1200019",
+              "title": "Mishlei 26:9 - The Thorny Mashalim of Drunken Fools (Part 2)",
+              "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1200019.mp3",
+              "duration": 2498,
+              "description": "This morning (12/10/26), in our Morning Mishlei shiur, we began with a review of yesterday's interpretations, then delved into the meforshim. As it so happened, they took FAR wackier approaches than we did. We didn't manage to fully flesh out every idea, but we still managed to gain a variety of insights. I appreciated the diversity of their interpretations, especially that of Immanuel ha'Romi, who is quickly becoming one of my favorite meforshim. https://rabbischneeweiss.substack.com/",
+              "speaker": "Rabbi Matt Schneeweiss",
+              "date": "2026-12-10",
+              "tags": [
+                "Mishlei"
+              ],
+              "inYeshiva": true
+            },
+            {
               "id": "YBT-1199847",
               "title": "Mishlei 26:9 - The Thorny Mashalim of Drunken Fools (Part 1)",
               "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1199847.mp3",
@@ -113936,6 +113949,19 @@
           "id": "nach-tehillim",
           "label": "Tehillim",
           "lectures": [
+            {
+              "id": "YBT-1199930",
+              "title": "Tehilim 91: Yosheiv b'Seiser Elyon (Part 4: Introducing the Ibn Tibbons)",
+              "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1199930.mp3",
+              "duration": 3483,
+              "description": "This evening (12/9/26), in our Wednesday night Tehilim shiur, I THOUGHT we were going to \"land the plane.\" I began shiur by stating what I thought was a relatively modest goal. But once we started, I realized that even this would require more depth than I had planned for. We read and discussed an overview of the hashgachah theories of R. Shmuel ibn Tibbon and his son, R. Moshe ibn Tibbon, as presented by Moshe Halbertal. We then read Claude's critique of Halbertal based on the primary sources. We concluded by starting the first of the two primary sources, which (בג\"ה) we'll continue next week. https://rabbischneeweiss.substack.com/",
+              "speaker": "Rabbi Matt Schneeweiss",
+              "date": "2026-12-09",
+              "tags": [
+                "Tehillim"
+              ],
+              "inYeshiva": true
+            },
             {
               "id": "YBT-1198904",
               "title": "Tehilim 91: Yosheiv b'Seiser Elyon (Part 3: Radak and Rambam Readiness)",

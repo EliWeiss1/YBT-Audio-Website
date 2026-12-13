@@ -28,5 +28,10 @@ export async function GET(request: NextRequest, { params }: Props) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
-  return NextResponse.json(lecture)
+  // Cached at the CDN so repeat lookups don't re-run the function (and don't
+  // each write an api_logs row to Supabase). Every deploy gets a fresh cache,
+  // so newly ingested lectures still appear right away.
+  return NextResponse.json(lecture, {
+    headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+  })
 }

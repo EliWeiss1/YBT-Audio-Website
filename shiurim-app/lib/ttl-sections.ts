@@ -5,7 +5,7 @@
 // Keep in sync with TTL_SECTION_PREFIX in scripts/generate-node-data.mjs, which
 // builds public/lectures-data/ttl.json off these same keys.
 //
-// Other TTL-style prefixes (KC-, SA-, RA-, R-, L-, NR-) are deliberately not
+// Other TTL-style prefixes (RA-, L-, NR-) are deliberately not
 // part of the TTL tab.
 
 import type { FlatLecture } from '@/lib/lecture-utils'
@@ -17,6 +17,9 @@ export const TTL_SECTIONS = [
   { key: 'halacha',     label: 'Halacha',    prefix: 'HL' },
   { key: 'bnai-noach',  label: 'Bnai Noach', prefix: 'BN' },
   { key: 'gemara',      label: 'Gemara',     prefix: 'G' },
+  { key: 'shulchan-aruch',  label: 'Shulchan Aruch',  prefix: 'SA' },
+  { key: 'kisvei-chazal',   label: 'Kisvei Chazal',   prefix: 'KC' },
+  { key: 'kisvei-rishonim', label: 'Kisvei Rishonim', prefix: 'R' },
 ] as const
 
 export type TtlSectionKey = (typeof TTL_SECTIONS)[number]['key']

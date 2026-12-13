@@ -154,7 +154,7 @@ function processNode(node, breadcrumb) {
   // shiur's prefix is the grouping key on purpose — it doesn't track the
   // category breadcrumb (HL- shiurim sit under both Halacha and Holidays).
   // Section keys/labels must stay in sync with lib/ttl-sections.ts.
-  // Other TTL-style prefixes (KC-, SA-, RA-, R-, L-, NR-) are intentionally
+  // Other TTL-style prefixes (RA-, L-, NR-) are intentionally
   // left out.
   const TTL_SECTION_PREFIX = {
     discussion: 'D',
@@ -163,6 +163,9 @@ function processNode(node, breadcrumb) {
     halacha: 'HL',
     'bnai-noach': 'BN',
     gemara: 'G',
+    'shulchan-aruch': 'SA',
+    'kisvei-chazal': 'KC',
+    'kisvei-rishonim': 'R',
   }
   const prefixToSection = Object.fromEntries(
     Object.entries(TTL_SECTION_PREFIX).map(([section, prefix]) => [prefix, section])

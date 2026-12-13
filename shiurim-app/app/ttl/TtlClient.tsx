@@ -21,16 +21,16 @@ const PAGE_SIZE = 25
  *  many shiurim there. */
 const MIN_RABBI_COUNT = 5
 
-/** Supabase `.in()` builds a GET query string, so the whole TTL pool (~1,700
+/** Supabase `.in()` builds a GET query string, so the whole TTL pool (~1,900
  *  ids) has to go over in batches or the URL blows past the server's limit. */
 const OVERRIDE_CHUNK = 200
 
 type OverrideMap = Record<string, string>
 
 // ─── Section switcher ────────────────────────────────────────────────────────
-// Sits where "Recently Given" sits on the other tabs. Wraps rather than
-// scrolls, so all six sections are always reachable without a scrollbar:
-// one row on desktop, two on a phone.
+// Sits where "Recently Given" sits on the other tabs. A 3-column grid rather
+// than a scroller, so all nine sections are always visible at once as an
+// even 3x3 on both desktop and phone.
 
 function SectionTabs({
   active,
@@ -43,7 +43,7 @@ function SectionTabs({
 }) {
   return (
     <div className="mb-5 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-stone-50 p-1.5">
-      <div className="flex flex-wrap gap-1" role="tablist" aria-label="TTL sections">
+      <div className="grid grid-cols-3 gap-1" role="tablist" aria-label="TTL sections">
         {TTL_SECTIONS.map(section => {
           const isActive = section.key === active
           const count = counts[section.key]
@@ -53,7 +53,7 @@ function SectionTabs({
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelect(section.key)}
-              className={`flex-1 min-w-[6rem] rounded-xl px-3 py-2 text-left transition-all
+              className={`rounded-xl px-3 py-2 text-left transition-all
                 ${isActive
                   ? 'bg-white shadow-sm ring-1 ring-emerald-200'
                   : 'hover:bg-white/70'}`}

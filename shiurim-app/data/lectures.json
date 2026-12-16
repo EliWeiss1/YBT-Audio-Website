@@ -101344,6 +101344,19 @@
           "label": "Mishlei",
           "lectures": [
             {
+              "id": "YBT-1200652",
+              "title": "Mishlei 26:10 - The Most Obscure Pasuk in Mishlei (Part 1)",
+              "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1200652.mp3",
+              "duration": 2627,
+              "description": "This morning (12/16/26), in our Morning Mishlei shiur, we began what may not be the most difficult pasuk in Mishlei, but certainly seems to be the most obscure from a textual standpoint. Claude tells me it found about 40 distinct ways the pasuk is actually rendered (in the classical meforshim, academic scholarship, and the ancient witnesses), and around 75 permutations of how it could be translated. After surveying some of those many readings, we tried to learn the pasuk on our own, and we came up with some nice ideas! Tomorrow (בג\"ה) we'll see what the meforshim have to say and decide whether to continue into next week. https://rabbischneeweiss.substack.com/",
+              "speaker": "Rabbi Matt Schneeweiss",
+              "date": "2026-12-16",
+              "tags": [
+                "Mishlei"
+              ],
+              "inYeshiva": true
+            },
+            {
               "id": "YBT-1200484",
               "title": "Mishlei 27:7 - Satiety, Sweetness, and Subjective States",
               "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/Schneeweiss/1200484.mp3",

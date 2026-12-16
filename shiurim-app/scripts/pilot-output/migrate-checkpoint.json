@@ -9639,5 +9639,16 @@
       "nach-mishlei"
     ],
     "seconds": 44.5
+  },
+  "1200652": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1200652.mp3",
+    "placements": [
+      "nach-mishlei"
+    ],
+    "insertedInto": [
+      "nach-mishlei"
+    ],
+    "seconds": 20.7
   }
 }

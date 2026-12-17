@@ -3,7 +3,7 @@
  * Downloads WMA/WAV lectures from ybt.org, converts to MP3 via ffmpeg,
  * uploads to R2, and updates audioUrl in lectures.json.
  *
- * Setup: fill in your R2 credentials below, then run:
+ * Setup: R2 credentials come from .env.local (R2_* vars), then run:
  *   node scripts/convert-wma-to-r2.js --test   # preview only, no downloads/uploads
  *   node scripts/convert-wma-to-r2.js           # full run
  */
@@ -14,12 +14,13 @@ const https     = require('https');
 const http      = require('http');
 const { execSync } = require('child_process');
 
-// ─── R2 CREDENTIALS — fill these in ──────────────────────────────────────────
-const R2_ACCOUNT_ID     = '0d01541d98533894b1ab1254a44f9478';
-const R2_ACCESS_KEY_ID  = 'a46217faaf5d48a5dc084b58cced3994';
-const R2_SECRET_KEY     = 'b13c07a130a4ecca4f2becaed0b53fada55603baaa7807d56b2ac855b3086e87';
-const R2_BUCKET         = 'shiurim-audio';
-const R2_PUBLIC_URL     = 'https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev'; // your R2 public bucket URL
+// ─── R2 CREDENTIALS — from .env.local (never hardcode them here) ─────────────
+require('dotenv').config({ path: path.join(__dirname, '..', '.env.local') });
+const R2_ACCOUNT_ID     = process.env.R2_ACCOUNT_ID;
+const R2_ACCESS_KEY_ID  = process.env.R2_ACCESS_KEY_ID;
+const R2_SECRET_KEY     = process.env.R2_SECRET_ACCESS_KEY;
+const R2_BUCKET         = process.env.R2_BUCKET_NAME;
+const R2_PUBLIC_URL     = (process.env.R2_PUBLIC_URL || '').replace(/\/$/, '');
 // ─────────────────────────────────────────────────────────────────────────────
 
 const args      = process.argv.slice(2);
@@ -115,8 +116,8 @@ async function main() {
   }
 
   // Verify credentials are filled in
-  if (R2_ACCESS_KEY_ID === 'YOUR_ACCESS_KEY_ID') {
-    console.error('\nERROR: Fill in R2 credentials at the top of the script before running.\n');
+  if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_KEY || !R2_BUCKET || !R2_PUBLIC_URL) {
+    console.error('\nERROR: Set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_PUBLIC_URL in .env.local.\n');
     process.exit(1);
   }
 

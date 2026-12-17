@@ -40,6 +40,10 @@ export type FlatLecture = Lecture & {
   nodeId: string          // id of the leaf TreeNode that owns this lecture
 }
 
+/** Custom domains that front our R2 audio bucket (in addition to any `*.r2.dev`
+ *  public-bucket URL, e.g. the pre-2027 bucket on the old Cloudflare account). */
+export const R2_AUDIO_HOSTNAMES = ['audio.ybtshiurim.org']
+
 /** True if `url` is served from our R2 bucket — the only audio currently safe to
  *  proxy-download through /api/download without burning Vercel's Fast Origin
  *  Transfer quota. Other hosts (yutorah.org, ybt.org) proxy the full file through
@@ -47,7 +51,8 @@ export type FlatLecture = Lecture & {
  *  until they're migrated to R2. */
 export function isR2Hosted(url: string): boolean {
   try {
-    return new URL(url).hostname.endsWith('.r2.dev')
+    const host = new URL(url).hostname
+    return host.endsWith('.r2.dev') || R2_AUDIO_HOSTNAMES.includes(host)
   } catch {
     return false
   }

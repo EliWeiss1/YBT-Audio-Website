@@ -17,7 +17,7 @@
  *   SAVE_EVERY=200    checkpoint-save interval (default 200)
  *   FORCE=1           re-fetch even lectures that already have a duration
  *   MAX_DUR=300       also re-fetch lectures whose duration is <= this many seconds
- *   R2_ONLY=1         only process R2 URLs (r2.dev) — skips ybt.org etc.
+ *   R2_ONLY=1         only process R2 URLs (r2.dev / audio.ybtshiurim.org) — skips ybt.org etc.
  */
 
 import { readFileSync, writeFileSync } from 'fs'
@@ -44,7 +44,7 @@ const data = JSON.parse(readFileSync(DATA_PATH, 'utf8'))
 function collectTargets(node) {
   const out = []
   for (const lec of node.lectures ?? []) {
-    if (R2_ONLY && !lec.audioUrl?.includes('r2.dev')) continue
+    if (R2_ONLY && !/^https:\/\/([^/]+\.r2\.dev|audio\.ybtshiurim\.org)\//.test(lec.audioUrl ?? '')) continue
     const missing    = !lec.duration || lec.duration === 0
     const suspicious = MAX_DUR > 0 && lec.duration > 0 && lec.duration <= MAX_DUR
     if (FORCE || missing || suspicious) out.push(lec)

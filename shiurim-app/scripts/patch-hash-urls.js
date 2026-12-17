@@ -14,13 +14,17 @@ const fs = require("fs");
 const path = require("path");
 
 const JSON_PATH = path.join(__dirname, "../data/lectures.json");
-const R2_PREFIX = "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/";
+// Old Cloudflare-account bucket (r2.dev) and the YBT-account custom domain.
+const R2_PREFIXES = [
+  "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/",
+  "https://audio.ybtshiurim.org/",
+];
 
 const json = JSON.parse(fs.readFileSync(JSON_PATH, "utf8"));
 let fixed = 0;
 
 function fixUrl(url) {
-  if (!url || !url.startsWith(R2_PREFIX)) return url;
+  if (!url || !R2_PREFIXES.some(p => url.startsWith(p))) return url;
   const lastSlash = url.lastIndexOf("/");
   const folder   = url.slice(0, lastSlash + 1);
   const filename = url.slice(lastSlash + 1);

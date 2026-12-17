@@ -155415,6 +155415,17 @@
           "label": "Chulin",
           "lectures": [
             {
+              "id": "INGEST-20261217-6b31d8",
+              "title": "Kisuy Hadam - 86b Rav Yehuda/Chachamim",
+              "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/gemarah/chulin/INGEST-20261217-6b31d8.mp3",
+              "duration": 516,
+              "description": "",
+              "speaker": "Rabbi David Feder",
+              "date": "2026-12-15",
+              "tags": [],
+              "inYeshiva": true
+            },
+            {
               "id": "MISC-02",
               "title": "Kisuy Hadam - Shechita sheina reuyah #3",
               "audioUrl": "https://pub-f7e468cb523143d080b0a917b25420fd.r2.dev/gemarah/chulin/MISC-02.mp3",

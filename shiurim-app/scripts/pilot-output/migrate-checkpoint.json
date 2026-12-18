@@ -9661,5 +9661,16 @@
       "nach-tehillim"
     ],
     "seconds": 36.3
+  },
+  "1200869": {
+    "status": "done",
+    "r2Key": "Schneeweiss/1200869.mp3",
+    "placements": [
+      "nach-mishlei"
+    ],
+    "insertedInto": [
+      "nach-mishlei"
+    ],
+    "seconds": 21.6
   }
 }
